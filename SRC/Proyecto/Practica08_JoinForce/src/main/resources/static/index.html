@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>JoinForce — CRUD Evento y Cuidador</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <h1>JoinForce · Administración</h1>
+    <nav class="actions">
+        <a class="btn outline" href="/swagger-ui/index.html" target="_blank" rel="noopener">Abrir Swagger</a>
+        <label class="toggle">
+            <input type="checkbox" id="toggleRaw" />
+            <span>Mostrar JSON crudo</span>
+        </label>
+    </nav>
+</header>
+
+<main>
+    <div class="tabs">
+        <button class="tab active" data-tab="evento">Evento</button>
+        <button class="tab" data-tab="cuidador">Cuidador</button>
+    </div>
+
+    <!-- ============ EVENTO ============ -->
+    <section id="tab-evento" class="tabpanel active">
+        <div class="grid">
+            <section class="card">
+                <h2>Listar / Buscar</h2>
+                <div class="row">
+                    <button id="ev_btnListar" class="btn">Listar todos</button>
+                </div>
+                <div class="row">
+                    <input id="ev_idBuscar" type="number" placeholder="ID a buscar" />
+                    <button id="ev_btnBuscar" class="btn">Buscar por ID</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Crear Evento</h2>
+                <div class="row"><input id="ev_crear_id" type="number" placeholder="id_Evento (obligatorio)" /></div>
+                <div class="row"><input id="ev_crear_edicion" type="number" placeholder="no_edicion" /></div>
+                <div class="row"><input id="ev_crear_fecha" type="date" placeholder="fecha (YYYY-MM-DD)" /></div>
+                <div class="row gap">
+                    <button id="ev_btnCrear" class="btn">Crear</button>
+                    <button type="button" class="btn ghost" data-reset="evento-create">Limpiar</button>
+                </div>
+                <small>Regla: <b>fecha ≤ hoy</b>.</small>
+            </section>
+
+            <section class="card">
+                <h2>Actualizar Evento</h2>
+                <div class="row"><input id="ev_upd_id" type="number" placeholder="ID a actualizar (en URL)" /></div>
+                <div class="row"><input id="ev_upd_edicion" type="number" placeholder="no_edicion nuevo" /></div>
+                <div class="row"><input id="ev_upd_fecha" type="date" placeholder="fecha nueva (YYYY-MM-DD)" /></div>
+                <div class="row gap">
+                    <button id="ev_btnActualizar" class="btn">Actualizar</button>
+                    <button type="button" class="btn ghost" data-reset="evento-update">Limpiar</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Eliminar Evento</h2>
+                <div class="row">
+                    <input id="ev_del_id" type="number" placeholder="ID a eliminar" />
+                    <button id="ev_btnEliminar" class="btn danger">Eliminar</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>Resultados · Evento</h2>
+            <div id="ev_alert" class="alert" hidden></div>
+            <div class="table-wrap">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th>id_Evento</th>
+                        <th>no_edicion</th>
+                        <th>fecha</th>
+                    </tr>
+                    </thead>
+                    <tbody id="ev_tbody">
+                    <tr><td colspan="3" class="muted">Sin datos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <pre id="ev_raw" class="raw" hidden></pre>
+        </section>
+    </section>
+
+    <!-- ============ CUIDADOR ============ -->
+    <section id="tab-cuidador" class="tabpanel">
+        <div class="grid">
+            <section class="card">
+                <h2>Listar / Buscar</h2>
+                <div class="row">
+                    <button id="cu_btnListar" class="btn">Listar todos</button>
+                </div>
+                <div class="row">
+                    <input id="cu_idBuscar" type="number" placeholder="ID a buscar" />
+                    <button id="cu_btnBuscar" class="btn">Buscar por ID</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Crear Cuidador</h2>
+                <div class="two">
+                    <input id="cu_crear_id" type="number" placeholder="id_Individuo (obligatorio)" />
+                    <input id="cu_crear_sexo" placeholder="Sexo (F/M/X)" maxlength="1" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_nombre" placeholder="Nombre" />
+                    <input id="cu_crear_apPat" placeholder="Apellido_Paterno" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_apMat" placeholder="Apellido_Materno" />
+                    <input id="cu_crear_fnac" type="date" placeholder="Fecha_Nacimiento" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_ciudad" placeholder="Ciudad" />
+                    <input id="cu_crear_calle" placeholder="Calle" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_colonia" placeholder="Colonia" />
+                    <input id="cu_crear_cp" placeholder="Codigo_Postal (5 dígitos)" maxlength="5" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_noInt" placeholder="No_Interior" />
+                    <input id="cu_crear_noExt" placeholder="No_Exterior" />
+                </div>
+                <div class="two">
+                    <input id="cu_crear_horario" placeholder="Horario (9:00-15:00 / 15:00-21:00 / vacío)" />
+                    <input id="cu_crear_locacion" placeholder="Locacion (Entrada CU / Rectoría / Universum)" />
+                </div>
+                <div class="row">
+                    <input id="cu_crear_salario" type="number" step="0.01" placeholder="Salario" />
+                </div>
+                <div class="row gap">
+                    <button id="cu_btnCrear" class="btn">Crear</button>
+                    <button type="button" class="btn ghost" data-reset="cuidador-create">Limpiar</button>
+                </div>
+                <small>Reglas: <b>CP 5 dígitos</b>, <b>Sexo F/M/X</b>, <b>Locación válida</b>, <b>Salario ≥ 0</b>, <b>Fecha_Nacimiento ≤ hoy</b>.</small>
+            </section>
+
+            <section class="card">
+                <h2>Actualizar Cuidador</h2>
+                <div class="row"><input id="cu_upd_id" type="number" placeholder="ID a actualizar (en URL)" /></div>
+                <div class="two">
+                    <input id="cu_upd_nombre" placeholder="Nombre" />
+                    <input id="cu_upd_apPat" placeholder="Apellido_Paterno" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_apMat" placeholder="Apellido_Materno" />
+                    <input id="cu_upd_fnac" type="date" placeholder="Fecha_Nacimiento" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_sexo" placeholder="Sexo (F/M/X)" maxlength="1" />
+                    <input id="cu_upd_ciudad" placeholder="Ciudad" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_calle" placeholder="Calle" />
+                    <input id="cu_upd_colonia" placeholder="Colonia" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_cp" placeholder="Codigo_Postal (5 dígitos)" maxlength="5" />
+                    <input id="cu_upd_noInt" placeholder="No_Interior" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_noExt" placeholder="No_Exterior" />
+                    <input id="cu_upd_horario" placeholder="Horario (9:00-15:00 / 15:00-21:00 / vacío)" />
+                </div>
+                <div class="two">
+                    <input id="cu_upd_locacion" placeholder="Locacion (Entrada CU / Rectoría / Universum)" />
+                    <input id="cu_upd_salario" type="number" step="0.01" placeholder="Salario" />
+                </div>
+                <div class="row gap">
+                    <button id="cu_btnActualizar" class="btn">Actualizar</button>
+                    <button type="button" class="btn ghost" data-reset="cuidador-update">Limpiar</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Eliminar Cuidador</h2>
+                <div class="row">
+                    <input id="cu_del_id" type="number" placeholder="ID a eliminar" />
+                    <button id="cu_btnEliminar" class="btn danger">Eliminar</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>Resultados · Cuidador</h2>
+            <div id="cu_alert" class="alert" hidden></div>
+            <div class="table-wrap">
+                <table class="tabla">
+                    <thead>
+                    <tr>
+                        <th>id_Individuo</th>
+                        <th>Nombre</th>
+                        <th>Apellido_Paterno</th>
+                        <th>Apellido_Materno</th>
+                        <th>Fecha_Nacimiento</th>
+                        <th>Sexo</th>
+                        <th>Ciudad</th>
+                        <th>Calle</th>
+                        <th>Colonia</th>
+                        <th>Codigo_Postal</th>
+                        <th>No_Interior</th>
+                        <th>No_Exterior</th>
+                        <th>Horario</th>
+                        <th>Locacion</th>
+                        <th>Salario</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cu_tbody">
+                    <tr><td colspan="15" class="muted">Sin datos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <pre id="cu_raw" class="raw" hidden></pre>
+        </section>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
